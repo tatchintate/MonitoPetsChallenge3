@@ -42,8 +42,9 @@ export default function Button(props: ButtonProps) {
   const { variant = "primary", size = "lg", iconLeft, iconRight, className, children, ...rest } = props;
 
   const classes = cn(
-    "inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-bold whitespace-nowrap select-none",
-    "transition-colors duration-200 disabled:cursor-not-allowed",
+    "group/btn inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-bold whitespace-nowrap select-none",
+    "transition-[color,background-color,border-color,transform] duration-200 ease-out active:scale-[0.97]",
+    "disabled:cursor-not-allowed disabled:active:scale-100",
     variants[variant],
     sizes[size],
     className,
@@ -52,7 +53,9 @@ export default function Button(props: ButtonProps) {
     <>
       {iconLeft}
       {children}
-      {iconRight}
+      {iconRight && (
+        <span className="inline-flex transition-transform duration-200 group-hover/btn:translate-x-0.5">{iconRight}</span>
+      )}
     </>
   );
 

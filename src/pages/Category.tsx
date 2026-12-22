@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import heroDogs from "../assets/img/HeroDogsImage.webp";
 import FilterPanel, { type FilterChange } from "../components/category/FilterPanel";
 import Banner from "../components/ui/Banner";
+import Reveal from "../components/ui/Reveal";
 import Breadcrumb, { type Crumb } from "../components/ui/Breadcrumb";
 import Button from "../components/ui/Button";
 import Drawer from "../components/ui/Drawer";
@@ -79,11 +80,11 @@ export default function Category() {
               to="/about"
               variant="outline"
               iconRight={<CirclePlay className="size-5" aria-hidden />}
-              className="border-neutral-00 text-neutral-00 hover:bg-neutral-00/10 active:bg-neutral-00/20"
+              className="lg:border-neutral-00 lg:text-neutral-00 lg:hover:bg-neutral-00/10 lg:active:bg-neutral-00/20"
             >
               View Intro
             </Button>
-            <Button href="#results" className="bg-neutral-00 text-primary hover:bg-secondary-40 active:bg-secondary-60">
+            <Button href="#results" className="lg:bg-neutral-00 lg:text-primary lg:hover:bg-secondary-40 lg:active:bg-secondary-60">
               Explore Now
             </Button>
           </>
@@ -107,33 +108,34 @@ export default function Category() {
         </aside>
 
         <div>
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          {/* Mobile (maquette) : « Sort by » / « Filter » au-dessus du titre ; desktop : titre à gauche, tri à droite. */}
+          <div className="mb-6 flex flex-col-reverse gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-4">
             <div className="flex flex-wrap items-baseline gap-x-4">
               <h1 className="text-h5 font-bold text-primary md:text-h4">{title}</h1>
               <p className="text-body text-neutral-60" aria-live="polite">
                 {results.length} {results.length === 1 ? "puppy" : "puppies"}
               </p>
             </div>
-            <div className="flex items-center gap-3">
-              <div className="lg:hidden">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setDrawerOpen(true)}
-                  iconLeft={<SlidersHorizontal className="size-4" aria-hidden />}
-                >
-                  Filter{activeCount > 0 && ` (${activeCount})`}
-                </Button>
-              </div>
+            <div className="flex items-center justify-between gap-3">
               <Dropdown
                 label="Sort by"
                 prefix="Sort by:"
                 variant="field"
-                align="right"
+                menuClassName="lg:right-0 lg:left-auto"
                 value={filters.sort}
                 options={sortOptions}
                 onChange={(sort) => update({ sort })}
               />
+              <div className="lg:hidden">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setDrawerOpen(true)}
+                  iconRight={<SlidersHorizontal className="size-4" aria-hidden />}
+                >
+                  Filter{activeCount > 0 && ` (${activeCount})`}
+                </Button>
+              </div>
             </div>
           </div>
 
@@ -147,8 +149,10 @@ export default function Category() {
 
           {items.length > 0 ? (
             <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:gap-5">
-              {items.map((pet) => (
-                <ProductCard key={pet.id} item={pet} to={`/pets/${pet.id}`} />
+              {items.map((pet, index) => (
+                <Reveal key={pet.id} delay={(index % 3) * 0.06}>
+                  <ProductCard item={pet} to={`/pets/${pet.id}`} />
+                </Reveal>
               ))}
             </div>
           ) : (

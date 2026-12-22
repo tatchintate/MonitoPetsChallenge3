@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import { Suspense, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Footer from "../components/layout/Footer";
@@ -32,9 +33,16 @@ export default function RootLayout() {
       </a>
       <Header />
       <main id="main">
-        <Suspense fallback={<PageSkeleton />}>
-          <Outlet />
-        </Suspense>
+        {/*
+          Fondu à chaque changement de page (pas lors d'un changement de filtres : même pathname).
+          Le fondu enveloppe le Suspense : s'il était à l'intérieur, il démarrerait pendant que la page
+          chargée à la demande est encore masquée et resterait bloqué à opacité nulle.
+        */}
+        <motion.div key={pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35, ease: "easeOut" }}>
+          <Suspense fallback={<PageSkeleton />}>
+            <Outlet />
+          </Suspense>
+        </motion.div>
       </main>
       <Footer />
     </>

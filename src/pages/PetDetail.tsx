@@ -8,7 +8,10 @@ import womanDog2 from "../assets/img/WomanDog2.webp";
 import womanDogMobile from "../assets/img/WomandogMobile.webp";
 import CustomerCarousel, { type CustomerPhoto } from "../components/pet/CustomerCarousel";
 import Gallery, { type GalleryImage } from "../components/pet/Gallery";
+import BackButton from "../components/pet/BackButton";
+import NativeShare from "../components/pet/NativeShare";
 import ShareLinks from "../components/pet/ShareLinks";
+import Reveal from "../components/ui/Reveal";
 import Badge from "../components/ui/Badge";
 import Breadcrumb from "../components/ui/Breadcrumb";
 import Button from "../components/ui/Button";
@@ -43,12 +46,12 @@ function galleryFor(pet: Pet): GalleryImage[] {
   return crops.map((crop, index) => ({ src: pet.image, alt: `${pet.breed} — photo ${index + 1}`, ...crop }));
 }
 
-/** 4 suggestions de races différentes, en privilégiant la même taille. */
-function relatedPets(pet: Pet): Pet[] {
+/** Suggestions de races différentes, en privilégiant la même taille. */
+function relatedPets(pet: Pet, count: number): Pet[] {
   const others = pets.filter((candidate) => candidate.breed !== pet.breed);
   const ordered = [...others.filter((c) => c.size === pet.size), ...others.filter((c) => c.size !== pet.size)];
   const seen = new Set<string>();
-  return ordered.filter((candidate) => !seen.has(candidate.breed) && seen.add(candidate.breed)).slice(0, 4);
+  return ordered.filter((candidate) => !seen.has(candidate.breed) && seen.add(candidate.breed)).slice(0, count);
 }
 
 export default function PetDetail() {
@@ -92,44 +95,36 @@ export default function PetDetail() {
 
   return (
     <>
-      {/* Mobile : fil d'Ariane en haut de page ; desktop : dans la carte, au-dessus du SKU (maquette). */}
-      <div className="container-page pt-6 lg:hidden">
-        <Breadcrumb items={crumbs} />
-      </div>
-
-      <section className="container-page mt-6">
-        <div className="grid grid-cols-1 gap-8 rounded-banner border border-neutral-10 p-4 md:p-6 lg:grid-cols-[minmax(0,560px)_1fr] lg:gap-10 lg:p-8">
-          <div className="flex min-w-0 flex-col gap-5">
+      <section className="md:container-page md:mt-6">
+        {/*
+          Desktop : galerie + garanties à gauche, informations à droite (carte bordée).
+          Mobile (maquette) : galerie pleine largeur sans header, puis informations, puis garanties.
+        */}
+        <div className="grid grid-cols-1 gap-y-5 md:rounded-banner md:border md:border-neutral-10 md:p-6 lg:grid-cols-[minmax(0,560px)_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:p-8">
+          <div className="relative min-w-0 lg:col-start-1 lg:row-start-1">
             <Gallery images={galleryFor(pet)} />
-            {/* Maquette : un seul bandeau beige regroupant les deux garanties. */}
-            <ul className="flex flex-col gap-3 rounded-card bg-secondary-40 px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-              <li>
-                <Badge variant="trust" icon={<HeartPulse className="size-5 shrink-0 text-error" aria-hidden />} className="bg-transparent p-0 text-body-sm">
-                  100% health guarantee for pets
-                </Badge>
-              </li>
-              <li>
-                <Badge variant="trust" icon={<ShieldCheck className="size-5 shrink-0 text-warning" aria-hidden />} className="bg-transparent p-0 text-body-sm">
-                  100% guarantee of pet identification
-                </Badge>
-              </li>
-            </ul>
-            <ShareLinks title={`${pet.breed} — Monito`} />
+            <BackButton />
+            <div aria-hidden className="mx-auto mt-3 h-1 w-10 rounded-full bg-neutral-20 md:hidden" />
           </div>
 
-          <div className="flex flex-col gap-5">
-            <Breadcrumb items={crumbs} className="hidden lg:block" />
+          <div className="flex flex-col gap-5 px-4 md:px-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <Breadcrumb items={crumbs} />
             <div>
               <p className="text-body text-neutral-60">SKU {pet.sku}</p>
               <h1 className="mt-1 text-h5 font-bold text-neutral-100 md:text-h4">{pet.breed}</h1>
               <p className="mt-1 text-h6 font-bold text-primary md:text-h5">{format(pet.priceVnd)}</p>
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex gap-3 max-md:*:h-10 max-md:*:flex-1 max-md:*:px-3 max-md:*:text-body">
               <Button to="#contact">Contact us</Button>
               <Button to="#contact" variant="outline" iconLeft={<MessageCircle className="size-5" aria-hidden />}>
                 Chat with Monito
               </Button>
+            </div>
+
+            <div className="flex items-center justify-between md:hidden">
+              <h2 className="text-h6 font-bold text-neutral-100">Information</h2>
+              <NativeShare title={`${pet.breed} — Monito`} />
             </div>
 
             <dl className="divide-y divide-neutral-10 text-body">
@@ -149,6 +144,25 @@ export default function PetDetail() {
               ))}
             </dl>
           </div>
+
+          <div className="flex flex-col gap-5 px-4 md:px-0 lg:col-start-1 lg:row-start-2">
+            {/* Maquette : un seul bandeau beige regroupant les deux garanties. */}
+            <ul className="flex flex-col gap-3 rounded-card bg-secondary-40 px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+              <li>
+                <Badge variant="trust" icon={<HeartPulse className="size-5 shrink-0 text-error" aria-hidden />} className="bg-transparent p-0 text-body-sm">
+                  100% health guarantee for pets
+                </Badge>
+              </li>
+              <li>
+                <Badge variant="trust" icon={<ShieldCheck className="size-5 shrink-0 text-warning" aria-hidden />} className="bg-transparent p-0 text-body-sm">
+                  100% guarantee of pet identification
+                </Badge>
+              </li>
+            </ul>
+            <div className="hidden md:block">
+              <ShareLinks title={`${pet.breed} — Monito`} />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -157,9 +171,12 @@ export default function PetDetail() {
       </Section>
 
       <Section eyebrow="What's new?" title="See More Puppies">
+        {/* Maquette : 4 suggestions en desktop, 6 en mobile. */}
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:gap-5">
-          {relatedPets(pet).map((related) => (
-            <ProductCard key={related.id} item={related} to={`/pets/${related.id}`} />
+          {relatedPets(pet, 6).map((related, index) => (
+            <Reveal key={related.id} delay={(index % 4) * 0.06} className={index >= 4 ? "md:hidden" : undefined}>
+              <ProductCard item={related} to={`/pets/${related.id}`} />
+            </Reveal>
           ))}
         </div>
       </Section>

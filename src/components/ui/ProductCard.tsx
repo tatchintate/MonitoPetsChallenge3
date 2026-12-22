@@ -40,8 +40,8 @@ export default function ProductCard({ item, to, className }: ProductCardProps) {
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col gap-2 rounded-card bg-neutral-00 p-2 shadow-card transition duration-300",
-        to && "hover:-translate-y-1 hover:shadow-lg",
+        "group relative flex h-full flex-col gap-2 rounded-card bg-neutral-00 p-2 shadow-card",
+        "transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_16px_36px_-8px_rgb(0_52_89/0.18)]",
         className,
       )}
     >
@@ -51,12 +51,12 @@ export default function ProductCard({ item, to, className }: ProductCardProps) {
           alt={title}
           loading="lazy"
           decoding="async"
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
         />
       </div>
 
       <div className="flex flex-1 flex-col gap-1 px-1 pb-1.5 md:px-2">
-        <h3 className="line-clamp-2 text-body font-bold text-neutral-100 md:text-h6">
+        <h3 className="line-clamp-2 text-body font-bold text-neutral-100 transition-colors group-hover:text-primary md:text-h6">
           {to ? (
             <Link to={to} className="after:absolute after:inset-0 after:rounded-card">
               {title}
@@ -65,10 +65,15 @@ export default function ProductCard({ item, to, className }: ProductCardProps) {
             title
           )}
         </h3>
-        <p className="flex flex-wrap items-center gap-x-1.5 text-body-sm text-neutral-60">
+        {/* Maquette : une info par ligne en mobile, sur une ligne avec puces à partir de la tablette. */}
+        <p className="flex flex-col text-body-sm text-neutral-60 md:flex-row md:flex-wrap md:items-center md:gap-x-1.5">
           {meta.map(({ label, value }, index) => (
             <span key={label} className="flex items-center gap-1.5">
-              {index > 0 && <span aria-hidden>•</span>}
+              {index > 0 && (
+                <span aria-hidden className="hidden md:inline">
+                  •
+                </span>
+              )}
               <span>
                 {label}: <span className="font-bold text-neutral-80">{value}</span>
               </span>

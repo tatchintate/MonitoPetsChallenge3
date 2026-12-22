@@ -34,7 +34,7 @@ export default function CustomerCarousel({ photos }: { photos: CustomerPhoto[] }
         className="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-4 pb-2 [scrollbar-width:none] md:mx-0 md:px-0"
       >
         {photos.map((photo) => (
-          <li key={photo.src} className="w-[78%] shrink-0 snap-start sm:w-[45%] lg:w-[calc((100%-80px)/4.6)]">
+          <li key={photo.src} className="w-[60%] shrink-0 snap-start sm:w-[40%] lg:w-[calc((100%-80px)/4.6)]">
             <div className="aspect-[3/4] overflow-hidden rounded-card bg-linear-to-b from-secondary-40 to-peach">
               <img src={photo.src} alt={photo.alt} loading="lazy" className="size-full object-cover object-top" />
             </div>

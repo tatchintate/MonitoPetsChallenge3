@@ -69,9 +69,28 @@
   --shadow-card: 0 4px 28px -2px rgb(0 0 0 / 0.08); /* « Shadow 1 » */
   --radius-card: 0.75rem;
   --radius-banner: 1.25rem;
+
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -10px;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
 }
 
-/* Conteneur de page : max 1440px, marges latérales 16 → 32 → 80px */
+/* Conteneur de page */
 @utility container-page {
   /* Maquette : contenu de 1180px, soit 130px de marge sur un écran de 1440px. */
   width: 100%;
@@ -92,5 +111,23 @@
   :focus-visible {
     outline: 2px solid var(--color-primary-40);
     outline-offset: 2px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Réglage système « réduire les animations » : on coupe tout mouvement décoratif. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

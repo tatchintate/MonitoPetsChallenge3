@@ -1,6 +1,7 @@
 import { Menu, Search, X } from "lucide-react";
-import { useEffect, useState, type FormEvent } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { motion } from "motion/react";
+import { Link, NavLink, useMatch, useNavigate } from "react-router-dom";
 import logo from "../../assets/img/LogoMonito.png";
 import { cn } from "../../lib/cn";
 import Button from "../ui/Button";
@@ -12,20 +13,54 @@ import { CONTACT_LINK, NAV_LINKS } from "./navigation";
 const isAnchor = (to: string) => to.includes("#");
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  cn(
-    "font-bold transition-colors hover:text-primary-40",
-    isActive ? "text-primary" : "text-primary-80",
-  );
+  cn("group relative py-1 font-bold transition-colors", isActive ? "text-primary" : "text-primary-80 hover:text-primary");
 
-/** Header sticky : transparent en haut de page, fond + « Shadow 1 » au scroll. */
+/** Libellé + soulignement : glisse d'un lien à l'autre (lien actif), se dessine au survol (autres liens). */
+function NavLabel({ label, isActive }: { label: string; isActive: boolean }) {
+  return (
+    <>
+      {label}
+      {isActive ? (
+        <motion.span
+          layoutId="nav-indicator"
+          aria-hidden
+          className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-primary"
+          transition={{ type: "spring", stiffness: 380, damping: 32 }}
+        />
+      ) : (
+        <span
+          aria-hidden
+          className="absolute inset-x-0 -bottom-1 h-0.5 origin-left scale-x-0 rounded-full bg-primary/40 transition-transform duration-300 group-hover:scale-x-100"
+        />
+      )}
+    </>
+  );
+}
+
+/**
+ * Header sticky : transparent en haut de page, fond + « Shadow 1 » au scroll,
+ * masqué quand on descend et réaffiché dès qu'on remonte.
+ */
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
   const navigate = useNavigate();
+  // Maquette mobile de la fiche : pas de header, la photo occupe le haut de l'écran.
+  const onPetPage = useMatch("/pets/:id") !== null;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      // Petit seuil pour ignorer les micro-défilements (rebond du trackpad).
+      if (Math.abs(y - lastY.current) > 6) {
+        setHidden(y > 160 && y > lastY.current);
+        lastY.current = y;
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -47,12 +82,16 @@ export default function Header() {
 
   const closeMenu = () => setMenuOpen(false);
   const solid = scrolled || menuOpen;
+  // Lien actif : jamais pour une ancre ; « Category » reste actif sur une fiche, qui fait partie du catalogue.
+  const activeFor = (to: string, isActive: boolean) => !isAnchor(to) && (isActive || (to === "/category" && onPetPage));
 
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 h-20 transition-[background-color,box-shadow] duration-300",
+        "sticky top-0 z-40 h-20 transition-[background-color,box-shadow,translate] duration-300 ease-out",
         solid ? "bg-neutral-00/95 shadow-card backdrop-blur" : "bg-transparent",
+        hidden && !menuOpen && !searchOpen && "-translate-y-full",
+        onPetPage && "max-md:hidden",
       )}
     >
       <div className="container-page flex h-full items-center justify-between gap-6">
@@ -89,9 +128,9 @@ export default function Header() {
               to={link.to}
               end
               aria-current={isAnchor(link.to) ? false : "page"}
-              className={({ isActive }) => navLinkClass({ isActive: isActive && !isAnchor(link.to) })}
+              className={({ isActive }) => navLinkClass({ isActive: activeFor(link.to, isActive) })}
             >
-              {link.label}
+              {({ isActive }) => <NavLabel label={link.label} isActive={activeFor(link.to, isActive)} />}
             </NavLink>
           ))}
         </nav>
@@ -131,7 +170,7 @@ export default function Header() {
                 className={({ isActive }) =>
                   cn(
                     "rounded-lg px-3 py-3 font-bold",
-                    isActive && !isAnchor(link.to) ? "bg-secondary-40 text-primary" : "text-primary-80",
+                    activeFor(link.to, isActive) ? "bg-secondary-40 text-primary" : "text-primary-80",
                   )
                 }
               >

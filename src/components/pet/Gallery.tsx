@@ -23,12 +23,12 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
 
   return (
     <div className="flex flex-col gap-3" aria-roledescription="carousel" aria-label="Photos">
-      <div className="relative aspect-[7/6] overflow-hidden rounded-card bg-neutral-10">
+      <div className="relative aspect-[6/7] overflow-hidden bg-neutral-10 md:aspect-[7/6] md:rounded-card">
         <img
           key={index}
           src={current.src}
           alt={current.alt}
-          className="size-full object-cover transition-transform duration-500"
+          className="size-full animate-[fade-in_400ms_ease-out] object-cover transition-transform duration-500"
           style={imageStyle(current)}
         />
         {images.length > 1 && (
@@ -53,16 +53,16 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
         )}
       </div>
 
-      <ul className="flex gap-2.5 overflow-x-auto pb-1 [scrollbar-width:thin]">
+      <ul className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:thin] md:gap-2.5">
         {images.map((image, i) => (
-          <li key={i} className="w-[17.5%] min-w-16 shrink-0">
+          <li key={i} className="w-[19%] min-w-16 shrink-0 md:w-[17.5%]">
             <button
               type="button"
               onClick={() => setIndex(i)}
               aria-label={`Show photo ${i + 1}`}
               aria-current={i === index}
               className={cn(
-                "block aspect-square w-full overflow-hidden rounded-lg ring-2 transition",
+                "block aspect-square w-full overflow-hidden ring-2 transition md:rounded-lg",
                 i === index ? "ring-secondary-80" : "opacity-70 ring-transparent hover:opacity-100",
               )}
             >

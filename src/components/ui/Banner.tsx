@@ -27,12 +27,14 @@ interface BannerProps {
   className?: string;
 }
 
-const tones: Record<Tone, { root: string; panel?: string; imageShape?: string; text?: string }> = {
+const tones: Record<Tone, { root: string; panel?: string; imageShape?: string; text?: string; mobileCenter?: boolean }> = {
   light: { root: "bg-linear-to-r from-secondary-40 to-peach" },
-  dark: { root: "bg-primary", panel: "bg-secondary-40", imageShape: "bg-primary-80" },
+  // Maquette mobile : texte centré.
+  dark: { root: "bg-primary", panel: "bg-secondary-40", imageShape: "bg-primary-80", mobileCenter: true },
   warm: { root: "bg-apricot", panel: "bg-secondary-40", imageShape: "bg-apricot-40" },
-  // Page Category : fond crème, panneau bleu nuit côté texte, texte blanc.
-  inverse: { root: "bg-secondary-40", panel: "bg-primary", text: "text-neutral-00" },
+  // Page Category. Desktop : fond crème, panneau bleu nuit côté texte, texte blanc.
+  // Mobile (maquette) : texte foncé sur bandeau crème, chiots sur fond bleu nuit.
+  inverse: { root: "bg-primary lg:bg-secondary-40", panel: "bg-secondary-40 lg:bg-primary", text: "lg:text-neutral-00" },
 };
 
 /**
@@ -62,6 +64,7 @@ export default function Banner({
         "relative z-10 flex flex-col justify-center gap-4 md:gap-5",
         "px-5 pt-10 pb-8 md:px-10 lg:px-20 lg:py-14",
         textOnRight && "lg:order-2 lg:items-end lg:text-right",
+        style.mobileCenter && "max-lg:items-center max-lg:text-center",
       )}
     >
       {style.panel && (
@@ -86,7 +89,7 @@ export default function Banner({
       )}
 
       <Heading className={cn("flex flex-col text-primary-80", style.text)}>
-        <span className={cn("flex items-center gap-3 font-extrabold", textOnRight && "lg:justify-end", "text-h3 lg:text-h1")}>
+        <span className={cn("flex items-center gap-3 font-extrabold", textOnRight && "lg:justify-end", style.mobileCenter && "max-lg:justify-center", "text-h3 lg:text-h1")}>
           {title}
           {titleAccessory}
         </span>
@@ -97,7 +100,19 @@ export default function Banner({
 
       <p className={cn("max-w-[30rem] text-body text-neutral-80 md:text-body-lg lg:max-w-[24rem] lg:text-body", style.text, descriptionClassName)}>{description}</p>
 
-      {actions && <div className={cn("mt-2 flex flex-wrap gap-3 md:gap-5", textOnRight && "lg:justify-end")}>{actions}</div>}
+      {actions && (
+        <div
+          className={cn(
+            "mt-2 flex flex-wrap gap-3 md:gap-5",
+            // Boutons plus compacts en mobile pour tenir côte à côte, comme dans la maquette.
+            "max-md:*:h-10 max-md:*:px-5 max-md:*:text-body",
+            textOnRight && "lg:justify-end",
+            style.mobileCenter && "max-lg:justify-center",
+          )}
+        >
+          {actions}
+        </div>
+      )}
     </div>
   );
 

@@ -12,13 +12,15 @@ export default function SellersSection() {
         </>
       }
       action={{ label: "View all our sellers", to: "/sellers" }}
+      // Absente de la maquette mobile.
+      className="hidden md:block"
     >
       <Reveal className="-mx-4 overflow-x-auto px-4 pb-2 md:mx-0 md:px-0">
         <img
           src={sellers}
           alt="Partner brands: Sheba, Whiskas, Bakers, Felix, Good Boy, Butcher's, Pedigree"
           loading="lazy"
-          className="w-full min-w-[45rem]"
+          className="w-full min-w-[45rem] opacity-80 grayscale transition duration-500 hover:opacity-100 hover:grayscale-0"
           width={1180}
           height={114}
         />

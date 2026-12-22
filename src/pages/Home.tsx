@@ -63,6 +63,8 @@ export default function Home() {
       <Banner
         tone="warm"
         title="Adoption"
+        // Absente de la maquette mobile.
+        className="hidden md:block"
         titleAccessory={<img src={pawIcon} alt="" className="size-8 md:size-10" />}
         subtitle="We Need Help. So Do They."
         description={

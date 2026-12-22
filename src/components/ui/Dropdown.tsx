@@ -17,6 +17,8 @@ interface DropdownProps<T extends string> {
   prefix?: ReactNode;
   variant?: "ghost" | "field";
   align?: "left" | "right";
+  /** Classes du menu déroulant (ex. alignement différent selon l'écran). */
+  menuClassName?: string;
   className?: string;
 }
 
@@ -29,6 +31,7 @@ export default function Dropdown<T extends string>({
   prefix,
   variant = "ghost",
   align = "left",
+  menuClassName,
   className,
 }: DropdownProps<T>) {
   const [open, setOpen] = useState(false);
@@ -111,6 +114,7 @@ export default function Dropdown<T extends string>({
           className={cn(
             "absolute top-full z-50 mt-2 min-w-full rounded-card bg-neutral-00 py-1.5 shadow-card ring-1 ring-neutral-10",
             align === "right" ? "right-0" : "left-0",
+            menuClassName,
           )}
         >
           {options.map((option) => {
