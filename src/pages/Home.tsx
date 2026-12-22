@@ -2,8 +2,8 @@ import { CirclePlay } from "lucide-react";
 import pawIcon from "../assets/img/PateChien.png";
 import handPaw from "../assets/img/PateMain.webp";
 import womanDog from "../assets/img/WomanDog.webp";
-import womanDogMobile from "../assets/img/WomandogMobile.webp";
 import womanDog2 from "../assets/img/WomanDog2.webp";
+import Hero from "../components/home/Hero";
 import KnowledgeSection from "../components/home/KnowledgeSection";
 import PetsSection from "../components/home/PetsSection";
 import ProductsSection from "../components/home/ProductsSection";
@@ -37,13 +37,11 @@ function BannerActions({ order = "intro-first" }: { order?: "intro-first" | "exp
 export default function Home() {
   return (
     <>
-      <Banner
-        variant="hero"
-        headingLevel={1}
+      <Hero
         title="One More Friend"
         subtitle="Thousands More Fun!"
         description={INTRO}
-        image={{ src: womanDog, mobileSrc: womanDogMobile, alt: "Smiling woman holding a corgi" }}
+        image={{ src: womanDog, alt: "Smiling woman holding a corgi" }}
         actions={<BannerActions />}
       />
 
@@ -67,8 +65,14 @@ export default function Home() {
         title="Adoption"
         titleAccessory={<img src={pawIcon} alt="" className="size-8 md:size-10" />}
         subtitle="We Need Help. So Do They."
-        description="Adopt a pet and give it a home, it will love you back unconditionally."
-        image={{ src: handPaw, alt: "A hand holding a dog's paw" }}
+        description={
+          <>
+            Adopt a pet and give it a home,
+            <br className="hidden lg:inline" /> it will love you back unconditionally.
+          </>
+        }
+        descriptionClassName="lg:mb-5 lg:text-body-sm"
+        image={{ src: handPaw, alt: "A hand holding a dog's paw", className: "lg:h-full lg:w-auto" }}
         actions={<BannerActions order="explore-first" />}
       />
 

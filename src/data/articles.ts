@@ -8,14 +8,14 @@ export const articles: Article[] = [
     id: "what-is-a-pomeranian",
     title: "What is a Pomeranian? How to Identify Pomeranian Dogs",
     excerpt:
-      "The Pomeranian, also known as the Pom dog, is always at the top of the cutest pets. Not only that, the small, lovely, smart, friendly and skillful circus dog breed.",
+      "The Pomeranian, also known as the Pomeranian (Pom dog), is always in the top of the cutest pets. Not only that, the small, lovely, smart, friendly, and skillful circus dog breed.",
     image: frame1,
   },
   {
     id: "dog-diet",
     title: "Dog Diet You Need To Know",
     excerpt:
-      "Dividing a dog's diet may seem simple at first, but there are some rules you should know so that your dog can easily absorb the nutrients in the diet.",
+      "Dividing a dog's diet may seem simple at first, but there are some rules you should know so that your dog can easily absorb the nutrients in the diet. For those who are just starting to raise dogs, especially puppies, it can be difficult.",
     image: frame2,
   },
   {

@@ -22,7 +22,7 @@ export default function Newsletter() {
 
   return (
     <div className="grid items-center gap-6 rounded-2xl bg-primary p-6 md:p-8 lg:grid-cols-[2fr_3fr] lg:gap-10">
-      <h2 className="text-h5 font-bold text-neutral-00 md:text-h4">Register Now So You Don't Miss Our Programs</h2>
+      <h2 className="text-h5 font-bold text-neutral-00 md:text-h4 lg:max-w-[24rem]">Register Now So You Don’t Miss Our Programs</h2>
 
       {subscribed ? (
         <p role="status" className="rounded-xl bg-neutral-00 p-5 text-body-lg font-bold text-primary">

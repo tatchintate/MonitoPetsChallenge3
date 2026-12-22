@@ -15,13 +15,19 @@ function getContent(item: Pet | Product) {
   if (item.kind === "pet") {
     return {
       title: `${item.code} - ${item.breed}`,
-      meta: [`Gene: ${item.gender}`, `Age: ${String(item.ageMonths).padStart(2, "0")} months`],
+      meta: [
+        { label: "Gene", value: item.gender },
+        { label: "Age", value: `${String(item.ageMonths).padStart(2, "0")} months` },
+      ],
       gift: undefined,
     };
   }
   return {
     title: item.name,
-    meta: [`Product: ${item.category}`, item.size && `Size: ${item.size}`].filter((value): value is string => Boolean(value)),
+    meta: [
+      { label: "Product", value: item.category },
+      ...(item.size ? [{ label: "Size", value: item.size }] : []),
+    ],
     gift: item.gift,
   };
 }
@@ -60,10 +66,12 @@ export default function ProductCard({ item, to, className }: ProductCardProps) {
           )}
         </h3>
         <p className="flex flex-wrap items-center gap-x-1.5 text-body-sm text-neutral-60">
-          {meta.map((part, index) => (
-            <span key={part} className="flex items-center gap-1.5">
+          {meta.map(({ label, value }, index) => (
+            <span key={label} className="flex items-center gap-1.5">
               {index > 0 && <span aria-hidden>•</span>}
-              {part}
+              <span>
+                {label}: <span className="font-bold text-neutral-80">{value}</span>
+              </span>
             </span>
           ))}
         </p>

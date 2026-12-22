@@ -8,15 +8,14 @@ import product7 from "../assets/img/Products/Product7.webp";
 import product8 from "../assets/img/Products/Product8.webp";
 import type { Product } from "./types";
 
-const GIFT = "Free Toy & Free Shaker";
-
+/** Catalogue de la maquette (section « Our Products »). */
 export const products: Product[] = [
-  { kind: "product", id: "zealandia-salmon", name: "Zealandia Dog Food Salmon Pâté", category: "Dog Food", size: "385gm", priceVnd: 140_000, image: product1, gift: GIFT },
-  { kind: "product", id: "reflex-adult-cat", name: "Reflex Plus Adult Cat Food Salmon", category: "Cat Food", size: "1.5kg", priceVnd: 165_000, image: product2, gift: GIFT },
-  { kind: "product", id: "sisal-ball", name: "Sisal Rope Scratching Ball", category: "Toy", priceVnd: 120_000, image: product3, gift: GIFT },
-  { kind: "product", id: "shark-bed", name: "Plush Shark Cat Bed", category: "Accessory", size: "50cm", priceVnd: 450_000, image: product4 },
-  { kind: "product", id: "omega-gold", name: "NaturVet Omega-Gold Salmon Oil", category: "Supplement", size: "90 chews", priceVnd: 520_000, image: product5, gift: GIFT },
-  { kind: "product", id: "cowboy-costume", name: "Cowboy Rider Dog Costume", category: "Costume", priceVnd: 250_000, image: product6 },
-  { kind: "product", id: "viking-costume", name: "Viking Horns Cat Costume", category: "Costume", priceVnd: 180_000, image: product7 },
-  { kind: "product", id: "squid-toy", name: "Squid Plush Rope Toy", category: "Toy", priceVnd: 95_000, image: product8, gift: GIFT },
+  { kind: "product", id: "zealandia-salmon", name: "Zealandia Dog Food Salmon Pâté", category: "Dog Food", size: "385gm", priceVnd: 140_000, image: product1, gift: "Free Toy & Free Shaker" },
+  { kind: "product", id: "reflex-adult-cat", name: "Reflex Plus Adult Cat Food Salmon", category: "Cat Food", size: "1.5kg", priceVnd: 165_000, image: product2, gift: "Free Toy & Free Shaker" },
+  { kind: "product", id: "sisal-ball", name: "Cat scratching ball toy kitten sisal rope ball", category: "Toy", priceVnd: 1_100_000, image: product3, gift: "Free Cat Food" },
+  { kind: "product", id: "cat-warm-nest", name: "Cute Pet Cat Warm Nest", category: "Toy", priceVnd: 410_000, image: product4, gift: "Free Cat Food" },
+  { kind: "product", id: "omega-gold", name: "NaturVet Dogs - Omega-Gold Plus Salmon Oil", category: "Dog Food", size: "385gm", priceVnd: 350_000, image: product5, gift: "Free Toy & Free Shaker" },
+  { kind: "product", id: "cowboy-costume", name: "Costumes Fashion Pet Clothes Cowboy Rider", category: "Costume", size: "1.5kg", priceVnd: 500_000, image: product6, gift: "Free Toy & Free Shaker" },
+  { kind: "product", id: "drumstick-headband", name: "Costumes Chicken Drumstick Headband", category: "Costume", priceVnd: 400_000, image: product7, gift: "Free Cat Food" },
+  { kind: "product", id: "plush-pet-toy", name: "Plush Pet Toy", category: "Toy", priceVnd: 250_000, image: product8, gift: "Free Food & Shaker" },
 ];

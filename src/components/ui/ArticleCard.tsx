@@ -23,7 +23,7 @@ export default function ArticleCard({ article, className }: ArticleCardProps) {
       <div className="flex flex-col gap-2.5 px-2 pb-3">
         <Badge variant="info">Pet knowledge</Badge>
         <h3 className="text-h6 font-bold text-neutral-100">{article.title}</h3>
-        <p className="line-clamp-2 text-body text-neutral-80">{article.excerpt}</p>
+        <p className="line-clamp-3 text-body text-neutral-80">{article.excerpt}</p>
       </div>
     </article>
   );

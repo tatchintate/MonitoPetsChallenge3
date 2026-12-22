@@ -11,7 +11,7 @@ import { NAV_LINKS } from "./navigation";
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
     "font-bold transition-colors hover:text-primary-40",
-    isActive ? "text-primary underline decoration-2 underline-offset-8" : "text-primary-80",
+    isActive ? "text-primary" : "text-primary-80",
   );
 
 /** Header sticky : transparent en haut de page, fond + « Shadow 1 » au scroll. */
@@ -79,7 +79,7 @@ export default function Header() {
         </button>
 
         {/* Desktop */}
-        <nav aria-label="Main" className="mr-auto hidden items-center gap-12 pl-6 lg:flex">
+        <nav aria-label="Main" className="mr-auto hidden items-center gap-8 pl-4 lg:flex xl:gap-12 xl:pl-6">
           {NAV_LINKS.map((link) => (
             <NavLink key={link.to} to={link.to} end className={navLinkClass}>
               {link.label}
@@ -97,10 +97,11 @@ export default function Header() {
               shape="pill"
               placeholder="Search something here!"
               iconLeft={<Search className="size-5" />}
-              containerClassName="w-56 xl:w-72"
+              containerClassName="w-56 xl:w-70"
+              className="h-11 border-neutral-10 bg-neutral-00"
             />
           </form>
-          <Button to="/about" size="sm">
+          <Button to="/about" size="sm" className="h-11 px-7 text-body-lg">
             Join the community
           </Button>
           <CurrencySelector />
