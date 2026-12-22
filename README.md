@@ -5,6 +5,14 @@ Site e-commerce d'adoption d'animaux, intégré à partir de la maquette Figma
 
 **Pages :** Home · Category (filtres, tri, pagination) · fiche animal (`/pets/:id`).
 
+![Page d'accueil Monito en desktop et en mobile](docs/screenshots/home.webp)
+
+| Category | Fiche animal |
+| --- | --- |
+| ![Page Category : filtres, tri et grille des chiots](docs/screenshots/category.webp) | ![Fiche animal : galerie, caractéristiques et garanties](docs/screenshots/detail.webp) |
+
+![Home, Category et fiche animal en mobile](docs/screenshots/mobile.webp)
+
 ## Démarrer
 
 ```bash
