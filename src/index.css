@@ -1,18 +1,93 @@
-
 @import "tailwindcss";
 
-
+/*
+ * Design tokens — maquette « Monito Pets » (section 1 des spécifications).
+ * Toute couleur, taille de texte ou ombre utilisée dans les composants doit venir d'ici.
+ */
 @theme {
+  /* Police : Manrope remplace Gilroy (licence payante) */
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Primary — Dark Blue */
   --color-primary: #003459;
-  --color-primary-40: #0078CD;
-  --color-primary-60: #00528C;
-  --color-primary-80: #002A48;
+  --color-primary-40: #0078cd;
+  --color-primary-60: #00528c;
+  --color-primary-80: #002a48;
 
---color-secondary: #FCEED5;
- --color-secondary-40: #FCEED5;
-  --color-secondary-60: #F1D092;
-  --color-secondary-80: #EEC77E;
-  --color-secondary-90: #FFB775;
+  /* Secondary — Mon Yellow */
+  --color-secondary: #f7dba7;
+  --color-secondary-40: #fceed5;
+  --color-secondary-60: #f1d092;
+  --color-secondary-80: #eec77e;
+  /* Fin du dégradé beige des bannières (#FCEED5 → #FFE7BA) */
+  --color-peach: #ffe7ba;
 
+  /* State */
+  --color-info: #00a7e7;
+  --color-success: #34c7a3;
+  --color-warning: #ff912c;
+  --color-error: #ff564f;
+
+  /* Neutral — remplace la palette « neutral » par défaut de Tailwind */
+  --color-neutral-*: initial;
+  --color-neutral-100: #00171f;
+  --color-neutral-80: #342b33;
+  --color-neutral-60: #667479;
+  --color-neutral-40: #99a2a5;
+  --color-neutral-20: #ccd1d2;
+  --color-neutral-10: #e8e8e9;
+  --color-neutral-00: #fdfdfd;
+
+  /* Échelle typographique (Heading / Body) */
+  --text-display: 3.75rem; /* 60px — titre du hero */
+  --text-display--line-height: 4.25rem;
+  --text-h1: 3.25rem; /* 52px — titres des bannières */
+  --text-h1--line-height: 4.25rem;
+  --text-h2: 2.875rem; /* 46px — sous-titre du hero */
+  --text-h2--line-height: 3.75rem;
+  --text-h3: 2.25rem; /* 36px — sous-titres des bannières */
+  --text-h3--line-height: 3.25rem;
+  --text-h4: 1.5rem; /* 24px — titres de section */
+  --text-h4--line-height: 2.25rem;
+  --text-h5: 1.25rem; /* 20px */
+  --text-h5--line-height: 1.75rem;
+  --text-h6: 1rem; /* 16px — titres de carte */
+  --text-h6--line-height: 1.5rem;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.25rem;
+  --text-body-sm: 0.75rem;
+  --text-body-sm--line-height: 1.125rem;
+
+  /* Effets */
+  --shadow-card: 0 4px 28px -2px rgb(0 0 0 / 0.08); /* « Shadow 1 » */
+  --radius-card: 0.75rem;
+  --radius-banner: 1.25rem;
 }
 
+/* Conteneur de page : max 1440px, marges latérales 16 → 32 → 80px */
+@utility container-page {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 5rem;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-neutral-00 font-sans text-neutral-100 antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-40);
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,164 @@
+import { Menu, Search, X } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import logo from "../../assets/img/LogoMonito.png";
+import { cn } from "../../lib/cn";
+import Button from "../ui/Button";
+import Input from "../ui/Input";
+import CurrencySelector from "./CurrencySelector";
+import { NAV_LINKS } from "./navigation";
+
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+  cn(
+    "font-bold transition-colors hover:text-primary-40",
+    isActive ? "text-primary underline decoration-2 underline-offset-8" : "text-primary-80",
+  );
+
+/** Header sticky : transparent en haut de page, fond + « Shadow 1 » au scroll. */
+export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => event.key === "Escape" && setSearchOpen(false);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [searchOpen]);
+
+  const onSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const query = new FormData(event.currentTarget).get("q")?.toString().trim();
+    setSearchOpen(false);
+    navigate(query ? `/category?q=${encodeURIComponent(query)}` : "/category");
+  };
+
+  const closeMenu = () => setMenuOpen(false);
+  const solid = scrolled || menuOpen;
+
+  return (
+    <header
+      className={cn(
+        "sticky top-0 z-40 h-20 transition-[background-color,box-shadow] duration-300",
+        solid ? "bg-neutral-00/95 shadow-card backdrop-blur" : "bg-transparent",
+      )}
+    >
+      <div className="container-page flex h-full items-center justify-between gap-6">
+        {/* Mobile / tablette : menu, logo centré, recherche */}
+        <button
+          type="button"
+          className="-ml-2 rounded-full p-2 text-primary-80 lg:hidden"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+        </button>
+
+        <Link to="/" onClick={closeMenu} className="shrink-0" aria-label="Monito — Pets for Best, home">
+          <img src={logo} alt="" className="h-10 w-auto" width={115} height={40} />
+        </Link>
+
+        <button
+          type="button"
+          className="-mr-2 rounded-full p-2 text-primary-80 lg:hidden"
+          aria-label="Search"
+          onClick={() => setSearchOpen(true)}
+        >
+          <Search className="size-6" />
+        </button>
+
+        {/* Desktop */}
+        <nav aria-label="Main" className="mr-auto hidden items-center gap-12 pl-6 lg:flex">
+          {NAV_LINKS.map((link) => (
+            <NavLink key={link.to} to={link.to} end className={navLinkClass}>
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-4 lg:flex">
+          <form role="search" onSubmit={onSearch}>
+            <Input
+              name="q"
+              type="search"
+              label="Search"
+              hideLabel
+              shape="pill"
+              placeholder="Search something here!"
+              iconLeft={<Search className="size-5" />}
+              containerClassName="w-56 xl:w-72"
+            />
+          </form>
+          <Button to="/about" size="sm">
+            Join the community
+          </Button>
+          <CurrencySelector />
+        </div>
+      </div>
+
+      {/* Menu mobile */}
+      {menuOpen && (
+        <div id="mobile-menu" className="absolute inset-x-0 top-full bg-neutral-00 shadow-card lg:hidden">
+          <nav aria-label="Main" className="container-page flex flex-col gap-1 py-4">
+            {NAV_LINKS.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end
+                onClick={closeMenu}
+                className={({ isActive }) =>
+                  cn("rounded-lg px-3 py-3 font-bold", isActive ? "bg-secondary-40 text-primary" : "text-primary-80")
+                }
+              >
+                {link.label}
+              </NavLink>
+            ))}
+            <div className="mt-3 flex items-center justify-between gap-4 border-t border-neutral-10 pt-4">
+              <Button to="/about" size="sm" onClick={closeMenu}>
+                Join the community
+              </Button>
+              <CurrencySelector />
+            </div>
+          </nav>
+        </div>
+      )}
+
+      {/* Recherche mobile plein écran */}
+      {searchOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-peach/40 backdrop-blur-sm lg:hidden"
+          onClick={(event) => event.target === event.currentTarget && setSearchOpen(false)}
+        >
+          <form role="search" onSubmit={onSearch} className="container-page flex items-center gap-2 pt-4">
+            <Input
+              name="q"
+              type="search"
+              label="Search"
+              hideLabel
+              shape="pill"
+              autoFocus
+              placeholder="Search something here!"
+              iconLeft={<Search className="size-5" />}
+              containerClassName="flex-1"
+              className="h-12 shadow-card"
+            />
+            <Button variant="ghost" size="icon" aria-label="Close search" onClick={() => setSearchOpen(false)} className="bg-neutral-00">
+              <X className="size-5" />
+            </Button>
+          </form>
+        </div>
+      )}
+    </header>
+  );
+}

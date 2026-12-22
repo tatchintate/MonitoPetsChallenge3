@@ -1,4 +1,4 @@
-export default function BreadcrumbMarketSVG() {
+export default function Breadcrumb() {
   return (
   <nav className="mt-6 max-w-[1500px] mx-auto px-4 sm:px-6 md:px-8">
       <ul className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-[#003459]">

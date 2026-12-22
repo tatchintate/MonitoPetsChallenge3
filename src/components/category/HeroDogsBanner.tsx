@@ -8,7 +8,7 @@ import HeroDogsImage from "../../assets/img/HeroDogsImage.png";
 const HeroDogsBanner = () => {
   return (
     <section className="mt-8 max-w-[1500px] mx-auto px-8 max-h-[378px] flex flex-col md:flex-row items-center justify-between">
-      <div className="flex flex-col md:grid md:grid-cols-2 items-center justify-between bg-gradient-to-br bg-secondary  overflow-hidden rounded-[20px] relative md:rounded-[20px] ">
+      <div className="flex flex-col md:grid md:grid-cols-2 items-center justify-between bg-gradient-to-br bg-secondary-40  overflow-hidden rounded-[20px] relative md:rounded-[20px] ">
         {/* Image lg*/}
         <div className="hidden md:flex w-full md:w-full h-full justify-center items-end  relative overflow-hidden">
           <img

@@ -1,21 +1,17 @@
-
-import {Routes, Route,  } from "react-router-dom";
-import Category from "./Category";
-
-import Home from "./Home";
+import { Route, Routes } from "react-router-dom";
+import RootLayout from "./layouts/RootLayout";
+import Category from "./pages/Category";
+import ComingSoon from "./pages/ComingSoon";
+import Home from "./pages/Home";
 
 export default function App() {
   return (
     <Routes>
-      <Route
-        path="/"
-        element={
-         <Home />
-        }
-      />
-      <Route path="/category" element={<Category />} />
-
-      <Route path="*" element={<Home />} />
+      <Route element={<RootLayout />}>
+        <Route index element={<Home />} />
+        <Route path="category" element={<Category />} />
+        <Route path="*" element={<ComingSoon />} />
+      </Route>
     </Routes>
   );
 }
