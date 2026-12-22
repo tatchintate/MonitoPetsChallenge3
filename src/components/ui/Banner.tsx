@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "../../lib/cn";
 import Reveal from "./Reveal";
 
-type Tone = "light" | "dark" | "warm";
+type Tone = "light" | "dark" | "warm" | "inverse";
 
 interface BannerImage {
   src: string;
@@ -27,10 +27,12 @@ interface BannerProps {
   className?: string;
 }
 
-const tones: Record<Tone, { root: string; panel?: string; imageShape?: string }> = {
+const tones: Record<Tone, { root: string; panel?: string; imageShape?: string; text?: string }> = {
   light: { root: "bg-linear-to-r from-secondary-40 to-peach" },
   dark: { root: "bg-primary", panel: "bg-secondary-40", imageShape: "bg-primary-80" },
   warm: { root: "bg-apricot", panel: "bg-secondary-40", imageShape: "bg-apricot-40" },
+  // Page Category : fond crème, panneau bleu nuit côté texte, texte blanc.
+  inverse: { root: "bg-secondary-40", panel: "bg-primary", text: "text-neutral-00" },
 };
 
 /**
@@ -73,14 +75,17 @@ export default function Banner({
             // Desktop (maquette) : grand carré pivoté dont la pointe arrondie
             // déborde dans la moitié image, à mi-hauteur de la bannière.
             "lg:inset-auto lg:top-[44%] lg:size-[64rem] lg:rounded-[5rem]",
-            textOnRight
-              ? "lg:-left-[13%] lg:origin-top-left lg:-rotate-[58deg]"
-              : "lg:-right-[13%] lg:origin-top-right lg:rotate-[58deg]",
+            tone === "inverse"
+              ? // Pointe orientée vers le bas : bord supérieur en pente douce, bord inférieur raide.
+                "lg:-left-[32%] lg:origin-top-left lg:-rotate-[32deg]"
+              : textOnRight
+                ? "lg:-left-[13%] lg:origin-top-left lg:-rotate-[58deg]"
+                : "lg:-right-[13%] lg:origin-top-right lg:rotate-[58deg]",
           )}
         />
       )}
 
-      <Heading className="flex flex-col text-primary-80">
+      <Heading className={cn("flex flex-col text-primary-80", style.text)}>
         <span className={cn("flex items-center gap-3 font-extrabold", textOnRight && "lg:justify-end", "text-h3 lg:text-h1")}>
           {title}
           {titleAccessory}
@@ -90,7 +95,7 @@ export default function Banner({
         )}
       </Heading>
 
-      <p className={cn("max-w-[30rem] text-body text-neutral-80 md:text-body-lg lg:max-w-[24rem] lg:text-body", descriptionClassName)}>{description}</p>
+      <p className={cn("max-w-[30rem] text-body text-neutral-80 md:text-body-lg lg:max-w-[24rem] lg:text-body", style.text, descriptionClassName)}>{description}</p>
 
       {actions && <div className={cn("mt-2 flex flex-wrap gap-3 md:gap-5", textOnRight && "lg:justify-end")}>{actions}</div>}
     </div>
@@ -114,7 +119,7 @@ export default function Banner({
           )}
         />
       )}
-      <picture className="relative z-10 flex size-full items-end justify-center">
+      <picture className="relative z-20 flex size-full items-end justify-center">
         {image.mobileSrc && <source media="(min-width: 768px)" srcSet={image.src} />}
         <img
           src={image.mobileSrc ?? image.src}

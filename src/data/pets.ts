@@ -22,9 +22,9 @@ interface BasePet {
 }
 
 const BASES: BasePet[] = [
-  { breed: "Pomeranian White", image: pet1, gender: "Male", size: "Small", color: "White", priceVnd: 6_900_000 },
+  { breed: "Pomeranian White", image: pet1, gender: "Male", size: "Small", color: "Tan", priceVnd: 6_900_000 },
   { breed: "Poodle Tiny Yellow", image: pet2, gender: "Female", size: "Small", color: "Apricot", priceVnd: 3_900_000 },
-  { breed: "Alaskan Malamute Grey", image: pet3, gender: "Male", size: "Large", color: "Black & White", priceVnd: 8_900_000 },
+  { breed: "Alaskan Malamute Grey", image: pet3, gender: "Male", size: "Large", color: "Silver", priceVnd: 8_900_000 },
   { breed: "Pembroke Corgi Cream", image: pet4, gender: "Male", size: "Medium", color: "Tan", priceVnd: 7_900_000 },
   { breed: "Pembroke Corgi Cream", image: pet5, gender: "Female", size: "Medium", color: "Tan", priceVnd: 7_500_000 },
   { breed: "Pembroke Corgi Tricolor", image: pet6, gender: "Female", size: "Medium", color: "Black & White", priceVnd: 9_000_000 },

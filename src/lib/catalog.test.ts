@@ -79,6 +79,6 @@ describe("pagination", () => {
   });
 
   it("compte les filtres actifs", () => {
-    expect(countActiveFilters({ ...DEFAULT_FILTERS, genders: ["Male"], colors: ["Tan", "White"], minPrice: 0 })).toBe(4);
+    expect(countActiveFilters({ ...DEFAULT_FILTERS, genders: ["Male"], colors: ["Tan", "Silver"], minPrice: 0 })).toBe(4);
   });
 });

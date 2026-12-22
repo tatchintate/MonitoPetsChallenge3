@@ -67,18 +67,25 @@ export default function Category() {
       </div>
 
       <Banner
-        tone="dark"
+        tone="inverse"
         imagePosition="left"
         title="One More Friend"
         subtitle="Thousands More Fun!"
         description="Having a pet means you have more joy, a new friend, a happy person who will always be with you to have fun. We have 200+ different pets that can meet your needs!"
-        image={{ src: heroDogs, alt: "Five puppies of different breeds" }}
+        image={{ src: heroDogs, alt: "Five puppies of different breeds", className: "lg:max-w-none lg:w-[108%] lg:-ml-[4%]" }}
         actions={
           <>
-            <Button to="/about" variant="outline" iconRight={<CirclePlay className="size-5" aria-hidden />}>
+            <Button
+              to="/about"
+              variant="outline"
+              iconRight={<CirclePlay className="size-5" aria-hidden />}
+              className="border-neutral-00 text-neutral-00 hover:bg-neutral-00/10 active:bg-neutral-00/20"
+            >
               View Intro
             </Button>
-            <Button href="#results">Explore Now</Button>
+            <Button href="#results" className="bg-neutral-00 text-primary hover:bg-secondary-40 active:bg-secondary-60">
+              Explore Now
+            </Button>
           </>
         }
       />
@@ -87,7 +94,7 @@ export default function Category() {
         id="results"
         ref={resultsRef}
         aria-label="Pets"
-        className="container-page scroll-mt-24 py-8 lg:grid lg:grid-cols-[15rem_1fr] lg:gap-8 xl:grid-cols-[17rem_1fr] xl:gap-10"
+        className="container-page scroll-mt-24 py-8 lg:grid lg:grid-cols-[15rem_1fr] lg:gap-6 xl:grid-cols-[17.5rem_1fr] xl:gap-5"
       >
         <aside aria-label="Filters" className="hidden lg:block">
           <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pr-2 pb-2">
@@ -101,7 +108,7 @@ export default function Category() {
 
         <div>
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
+            <div className="flex flex-wrap items-baseline gap-x-4">
               <h1 className="text-h5 font-bold text-primary md:text-h4">{title}</h1>
               <p className="text-body text-neutral-60" aria-live="polite">
                 {results.length} {results.length === 1 ? "puppy" : "puppies"}

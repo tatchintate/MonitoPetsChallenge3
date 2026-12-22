@@ -6,12 +6,13 @@ import Checkbox from "../ui/Checkbox";
 import Input from "../ui/Input";
 
 const SWATCHES: Record<PetColor, string> = {
-  Red: "#c0392b",
-  Apricot: "#fbceb1",
-  Black: "#242b33",
-  "Black & White": "linear-gradient(90deg, #242b33 50%, #fdfdfd 50%)",
-  White: "#fdfdfd",
-  Tan: "#d2b48c",
+  // Teintes relevées sur la maquette.
+  Red: "#ff3542",
+  Apricot: "#ffbd6b",
+  Black: "#252933",
+  "Black & White": "linear-gradient(90deg, #252933 50%, #fdfdfd 50%)",
+  Silver: "#cecece",
+  Tan: "#fbffcc",
 };
 
 export type FilterChange = (patch: Partial<PetFilters>, options?: { replace?: boolean }) => void;
@@ -22,8 +23,8 @@ function toggle<T>(list: T[], value: T): T[] {
 
 function Group({ legend, children }: { legend: string; children: ReactNode }) {
   return (
-    <fieldset className="border-b border-neutral-10 pb-6 last:border-0 last:pb-0">
-      <legend className="mb-3 text-body-lg font-bold text-primary">{legend}</legend>
+    <fieldset className="border-b border-neutral-10 pb-5 last:border-0 last:pb-0">
+      <legend className="mb-3 text-body-lg font-bold text-neutral-100">{legend}</legend>
       <div className="flex flex-col gap-3">{children}</div>
     </fieldset>
   );
@@ -57,7 +58,8 @@ function PriceRange({ filters, onChange }: { filters: PetFilters; onChange: Filt
     <form onSubmit={apply} className="flex flex-col gap-2">
       <div className="grid grid-cols-2 gap-3">
         <Input
-          label="Min"
+          label={`Minimum price (${currency})`}
+          hideLabel
           type="number"
           inputMode="decimal"
           min={0}
@@ -67,7 +69,8 @@ function PriceRange({ filters, onChange }: { filters: PetFilters; onChange: Filt
           onBlur={() => apply()}
         />
         <Input
-          label="Max"
+          label={`Maximum price (${currency})`}
+          hideLabel
           type="number"
           inputMode="decimal"
           min={0}
@@ -113,7 +116,7 @@ export default function FilterPanel({ filters, onChange }: { filters: PetFilters
         ))}
       </Group>
 
-      <Group legend={`Price (${currency})`}>
+      <Group legend="Price">
         <PriceRange key={`${filters.minPrice}-${filters.maxPrice}-${currency}`} filters={filters} onChange={onChange} />
       </Group>
 

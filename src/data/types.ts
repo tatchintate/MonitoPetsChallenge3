@@ -1,7 +1,7 @@
 export type Gender = "Male" | "Female";
 export type BreedSize = "Small" | "Medium" | "Large";
 
-export const PET_COLORS = ["Red", "Apricot", "Black", "Black & White", "White", "Tan"] as const;
+export const PET_COLORS = ["Red", "Apricot", "Black", "Black & White", "Silver", "Tan"] as const;
 export type PetColor = (typeof PET_COLORS)[number];
 
 export interface Pet {
