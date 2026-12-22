@@ -14,7 +14,7 @@ interface ProductCardProps {
 function getContent(item: Pet | Product) {
   if (item.kind === "pet") {
     return {
-      title: `${item.sku} - ${item.breed}`,
+      title: `${item.code} - ${item.breed}`,
       meta: [`Gene: ${item.gender}`, `Age: ${String(item.ageMonths).padStart(2, "0")} months`],
       gift: undefined,
     };

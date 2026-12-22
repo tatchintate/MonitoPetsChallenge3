@@ -35,6 +35,16 @@ export function formatPrice(amountVnd: number, currency: CurrencyCode = "VND"): 
   }).format(value);
 }
 
+/** Convertit un montant saisi dans la devise affichée en VND (et inversement). */
+export function toVnd(amount: number, currency: CurrencyCode): number {
+  return Math.round(amount / CURRENCIES[currency].perVnd);
+}
+
+export function fromVnd(amountVnd: number, currency: CurrencyCode): number {
+  const value = amountVnd * CURRENCIES[currency].perVnd;
+  return currency === "VND" ? Math.round(value) : Math.round(value * 100) / 100;
+}
+
 export interface CurrencyContextValue {
   currency: CurrencyCode;
   setCurrency: (currency: CurrencyCode) => void;

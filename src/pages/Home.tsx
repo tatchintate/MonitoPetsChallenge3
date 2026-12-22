@@ -1,9 +1,9 @@
 import { CirclePlay } from "lucide-react";
 import pawIcon from "../assets/img/PateChien.png";
-import handPaw from "../assets/img/PateMain.png";
-import womanDog from "../assets/img/WomanDog.png";
-import womanDogMobile from "../assets/img/WomandogMobile.png";
-import womanDog2 from "../assets/img/WomanDog2.png";
+import handPaw from "../assets/img/PateMain.webp";
+import womanDog from "../assets/img/WomanDog.webp";
+import womanDogMobile from "../assets/img/WomandogMobile.webp";
+import womanDog2 from "../assets/img/WomanDog2.webp";
 import KnowledgeSection from "../components/home/KnowledgeSection";
 import PetsSection from "../components/home/PetsSection";
 import ProductsSection from "../components/home/ProductsSection";

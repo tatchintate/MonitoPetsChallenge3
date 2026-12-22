@@ -27,6 +27,8 @@
   --color-success: #34c7a3;
   --color-warning: #ff912c;
   --color-error: #ff564f;
+  /* Variante foncée pour le texte d'erreur (contraste AA sur fond clair) */
+  --color-error-80: #c4302a;
 
   /* Neutral — remplace la palette « neutral » par défaut de Tailwind */
   --color-neutral-*: initial;

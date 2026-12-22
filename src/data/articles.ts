@@ -1,6 +1,6 @@
-import frame1 from "../assets/img/Frame1.png";
-import frame2 from "../assets/img/Frame2.png";
-import frame3 from "../assets/img/Frame3.png";
+import frame1 from "../assets/img/Frame1.webp";
+import frame2 from "../assets/img/Frame2.webp";
+import frame3 from "../assets/img/Frame3.webp";
 import type { Article } from "./types";
 
 export const articles: Article[] = [

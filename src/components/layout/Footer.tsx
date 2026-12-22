@@ -40,7 +40,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="mt-10 flex flex-col items-center gap-6 border-t border-neutral-20 pt-10 text-body text-neutral-60 md:grid md:grid-cols-3">
+        <div className="mt-10 flex flex-col items-center gap-6 border-t border-neutral-20 pt-10 text-body text-neutral-80 md:grid md:grid-cols-3">
           <p className="order-3 md:order-1">© 2022 Monito. All rights reserved.</p>
           <img src={logo} alt="Monito — Pets for Best" className="order-1 h-10 w-auto md:order-2 md:justify-self-center" />
           <div className="order-2 flex gap-8 md:order-3 md:justify-self-end">

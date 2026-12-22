@@ -44,7 +44,7 @@ export default function Input({
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
           className={cn(
-            "h-11 w-full border bg-neutral-00 px-4 text-body text-neutral-100 placeholder:text-neutral-40",
+            "h-11 w-full border bg-neutral-00 px-4 text-body text-neutral-100 placeholder:text-neutral-60",
             "transition-colors outline-none focus:border-primary focus:ring-2 focus:ring-primary/15",
             shape === "pill" ? "rounded-full" : "rounded-lg",
             error ? "border-error focus:border-error focus:ring-error/15" : "border-neutral-20",
@@ -55,7 +55,7 @@ export default function Input({
         />
       </div>
       {error && (
-        <p id={errorId} className="text-body-sm font-medium text-error">
+        <p id={errorId} className="text-body-sm font-medium text-error-80">
           {error}
         </p>
       )}

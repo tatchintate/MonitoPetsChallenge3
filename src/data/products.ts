@@ -1,11 +1,11 @@
-import product1 from "../assets/img/Products/Product1.png";
-import product2 from "../assets/img/Products/Product2.png";
-import product3 from "../assets/img/Products/Product3.png";
-import product4 from "../assets/img/Products/Product4.png";
-import product5 from "../assets/img/Products/Product5.png";
-import product6 from "../assets/img/Products/Product6.png";
-import product7 from "../assets/img/Products/Product7.png";
-import product8 from "../assets/img/Products/Product8.png";
+import product1 from "../assets/img/Products/Product1.webp";
+import product2 from "../assets/img/Products/Product2.webp";
+import product3 from "../assets/img/Products/Product3.webp";
+import product4 from "../assets/img/Products/Product4.webp";
+import product5 from "../assets/img/Products/Product5.webp";
+import product6 from "../assets/img/Products/Product6.webp";
+import product7 from "../assets/img/Products/Product7.webp";
+import product8 from "../assets/img/Products/Product8.webp";
 import type { Product } from "./types";
 
 const GIFT = "Free Toy & Free Shaker";

@@ -1,4 +1,4 @@
-import sellers from "../../assets/img/PetsSeller.png";
+import sellers from "../../assets/img/PetsSeller.webp";
 import Reveal from "../ui/Reveal";
 import Section from "../ui/Section";
 
