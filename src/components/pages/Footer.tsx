@@ -2,7 +2,7 @@
 import facebook from "../../assets/img/FacebookLogo.png";
 import twitter from "../../assets/img/TwitterLogo.png";
 import instagram from "../../assets/img/InstagramLogo.png";
-import youtube from "../../assets/img/YoutubeLogo.png";
+import youtube from "../../assets/img/YouTubeLogo.png";
 import monito from "../../assets/img/MonitoLogo.png";
 import { motion } from "motion/react";
 

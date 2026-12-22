@@ -3,7 +3,7 @@ import BreadcrumbMarketSVG from "./components/pages/BreadcrumbMarketStyle";
 import Filter from "./components/pages/Filter";
 import Footer from "./components/pages/Footer";
 import HeroDogsBanner from "./components/pages/HeroDogsBanner";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 const scrollFade = {
  initial: { opacity: 0, y: 40 },

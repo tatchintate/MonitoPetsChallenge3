@@ -1,5 +1,3 @@
-"use client";
-
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { FaSearch, FaTimes } from "react-icons/fa";
@@ -15,13 +13,10 @@ export default function Headers() {
 
 
   useEffect(() => {
-    const handleScroll = () => {
-      const isScrolled = window.scrollY > 5;
-      console.log({ isScrolled });
-      setScrolled(isScrolled);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 5);
     handleScroll();
-    document.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
@@ -42,7 +37,7 @@ export default function Headers() {
           <Link to="/" className="hover:text-purple-400 font-medium">
             Home
           </Link>
-          <Link to="/Category" className="hover:text-purple-400 font-medium">
+          <Link to="/category" className="hover:text-purple-400 font-medium">
             Categories
           </Link>
           <Link to="/about" className="hover:text-purple-400 font-medium">
@@ -115,18 +110,18 @@ export default function Headers() {
       {isOpen && (
         <div className="md:hidden mt-4 space-y-4 px-2 sm:px-4">
           <nav className="flex flex-col space-y-3 text-[#003459]">
-            <a href="/" className="hover:text-purple-400 font-medium">
+            <Link to="/" onClick={() => setIsOpen(false)} className="hover:text-purple-400 font-medium">
               Home
-            </a>
-            <a href="/category" className="hover:text-purple-400 font-medium">
+            </Link>
+            <Link to="/category" onClick={() => setIsOpen(false)} className="hover:text-purple-400 font-medium">
               Categories
-            </a>
-            <a href="/about" className="hover:text-purple-400 font-medium">
+            </Link>
+            <Link to="/about" onClick={() => setIsOpen(false)} className="hover:text-purple-400 font-medium">
               About
-            </a>
-            <a href="/contact" className="hover:text-purple-400 font-medium">
+            </Link>
+            <Link to="/contact" onClick={() => setIsOpen(false)} className="hover:text-purple-400 font-medium">
               Contact
-            </a>
+            </Link>
           </nav>
 
           {/* LanguageSelector visible sans scroll */}
