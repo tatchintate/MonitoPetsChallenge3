@@ -17,7 +17,7 @@ const SOCIALS = [
 /** Footer : newsletter, liens, réseaux sociaux et mentions légales. */
 export default function Footer() {
   return (
-    <footer className="mt-10 rounded-t-[2.5rem] bg-linear-to-b from-secondary-40 to-peach pt-14 pb-8 md:pt-20">
+    <footer id="contact" className="scroll-mt-24 mt-10 rounded-t-[2.5rem] bg-linear-to-b from-secondary-40 to-peach pt-14 pb-8 md:pt-20">
       <div className="container-page">
         <Newsletter />
 

@@ -64,7 +64,7 @@ function buildPet(base: BasePet, litter: number, index: number): Pet {
     cert: "Yes (MKA)",
     microchip: litter !== 3,
     location: "Vietnam",
-    additionalInfo: `Pure breed ${base.breed}. Good body structure. With MKA cert and microchip. Father from champion lineage.`,
+    additionalInfo: `Pure breed ${base.breed}. Good body structure. With MKA cert and Microchip. Father from champion lineage.`,
   };
 }
 

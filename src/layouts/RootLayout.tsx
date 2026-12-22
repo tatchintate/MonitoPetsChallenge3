@@ -5,12 +5,22 @@ import Header from "../components/layout/Header";
 import PageSkeleton from "../components/layout/PageSkeleton";
 
 export default function RootLayout() {
-  const { pathname } = useLocation();
+  const { pathname, hash, key } = useLocation();
 
-  // Retour en haut à chaque changement de page (pas lors d'un simple changement de filtres).
+  // Retour en haut à chaque changement de page (pas lors d'un simple changement de filtres),
+  // sauf si l'adresse vise une section (#about, #contact…).
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (!window.location.hash) window.scrollTo(0, 0);
   }, [pathname]);
+
+  // Défilement vers l'ancre, y compris quand on reclique sur le même lien (nouvelle `key`).
+  useEffect(() => {
+    if (!hash) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash, key]);
 
   return (
     <>

@@ -18,7 +18,7 @@ interface HeroProps {
  */
 export default function Hero({ title, subtitle, description, image, actions }: HeroProps) {
   return (
-    <section className="relative isolate -mt-20 overflow-hidden rounded-b-[2.5rem] bg-linear-to-r from-secondary-40 to-peach pt-20">
+    <section id="about" className="relative isolate -mt-20 overflow-hidden rounded-b-[2.5rem] bg-linear-to-r from-secondary-40 to-peach pt-20">
       {/* Forme beige derrière le logo */}
       <div
         aria-hidden

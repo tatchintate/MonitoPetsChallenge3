@@ -1,56 +1,41 @@
-import { Check, Link2 } from "lucide-react";
-import { useState } from "react";
+import { Share2 } from "lucide-react";
 import facebook from "../../assets/img/FacebookLogo.png";
+import instagram from "../../assets/img/InstagramLogo.png";
 import twitter from "../../assets/img/TwitterLogo.png";
+import youtube from "../../assets/img/YouTubeLogo.png";
 
-/** Bloc « Share: » — Facebook, Twitter et copie du lien de la page. */
+/**
+ * Bloc « Share: » de la maquette : icônes grises.
+ * Facebook et Twitter partagent la page ; Instagram et YouTube n'ont pas de
+ * partage par lien, ils mènent donc aux comptes Monito.
+ */
 export default function ShareLinks({ title }: { title: string }) {
-  const [copied, setCopied] = useState(false);
-  const url = window.location.href;
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
-    }
-  };
-
+  const url = encodeURIComponent(window.location.href);
   const links = [
-    { name: "Facebook", icon: facebook, href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
-    {
-      name: "Twitter",
-      icon: twitter,
-      href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`,
-    },
+    { label: "Share on Facebook", icon: facebook, href: `https://www.facebook.com/sharer/sharer.php?u=${url}` },
+    { label: "Share on Twitter", icon: twitter, href: `https://twitter.com/intent/tweet?url=${url}&text=${encodeURIComponent(title)}` },
+    { label: "Monito on Instagram", icon: instagram, href: "https://www.instagram.com" },
+    { label: "Monito on YouTube", icon: youtube, href: "https://www.youtube.com" },
   ];
 
   return (
     <div className="flex items-center gap-5">
-      <span className="text-body font-bold text-primary">Share:</span>
+      <span className="flex items-center gap-2 text-body font-bold text-primary">
+        <Share2 className="size-5" aria-hidden />
+        Share:
+      </span>
       {links.map((link) => (
         <a
-          key={link.name}
+          key={link.label}
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Share on ${link.name}`}
-          className="transition-transform hover:scale-110"
+          aria-label={link.label}
+          className="opacity-40 transition hover:opacity-100"
         >
           <img src={link.icon} alt="" className="size-5" />
         </a>
       ))}
-      <button
-        type="button"
-        onClick={copy}
-        aria-label="Copy link"
-        className="flex items-center gap-1.5 text-body font-bold text-neutral-80 transition-colors hover:text-primary"
-      >
-        {copied ? <Check className="size-5 text-success" aria-hidden /> : <Link2 className="size-5" aria-hidden />}
-        <span role="status">{copied ? "Copied!" : ""}</span>
-      </button>
     </div>
   );
 }

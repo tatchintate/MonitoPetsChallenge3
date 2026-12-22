@@ -23,7 +23,7 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
 
   return (
     <div className="flex flex-col gap-3" aria-roledescription="carousel" aria-label="Photos">
-      <div className="relative aspect-square overflow-hidden rounded-card bg-neutral-10">
+      <div className="relative aspect-[7/6] overflow-hidden rounded-card bg-neutral-10">
         <img
           key={index}
           src={current.src}
@@ -53,9 +53,9 @@ export default function Gallery({ images }: { images: GalleryImage[] }) {
         )}
       </div>
 
-      <ul className="flex gap-3 overflow-x-auto pb-1">
+      <ul className="flex gap-2.5 overflow-x-auto pb-1 [scrollbar-width:thin]">
         {images.map((image, i) => (
-          <li key={i} className="w-[18%] min-w-16 shrink-0">
+          <li key={i} className="w-[17.5%] min-w-16 shrink-0">
             <button
               type="button"
               onClick={() => setIndex(i)}

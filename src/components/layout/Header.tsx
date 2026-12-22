@@ -6,7 +6,10 @@ import { cn } from "../../lib/cn";
 import Button from "../ui/Button";
 import Input from "../ui/Input";
 import CurrencySelector from "./CurrencySelector";
-import { NAV_LINKS } from "./navigation";
+import { CONTACT_LINK, NAV_LINKS } from "./navigation";
+
+/** Les liens vers une ancre (#about, #contact) ne sont jamais « la page courante ». */
+const isAnchor = (to: string) => to.includes("#");
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   cn(
@@ -81,7 +84,13 @@ export default function Header() {
         {/* Desktop */}
         <nav aria-label="Main" className="mr-auto hidden items-center gap-8 pl-4 lg:flex xl:gap-12 xl:pl-6">
           {NAV_LINKS.map((link) => (
-            <NavLink key={link.to} to={link.to} end className={navLinkClass}>
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end
+              aria-current={isAnchor(link.to) ? false : "page"}
+              className={({ isActive }) => navLinkClass({ isActive: isActive && !isAnchor(link.to) })}
+            >
               {link.label}
             </NavLink>
           ))}
@@ -101,7 +110,7 @@ export default function Header() {
               className="h-11 border-neutral-10 bg-neutral-00"
             />
           </form>
-          <Button to="/about" size="sm" className="h-11 px-7 text-body-lg">
+          <Button to={CONTACT_LINK} size="sm" className="h-11 px-7 text-body-lg">
             Join the community
           </Button>
           <CurrencySelector />
@@ -118,15 +127,19 @@ export default function Header() {
                 to={link.to}
                 end
                 onClick={closeMenu}
+                aria-current={isAnchor(link.to) ? false : "page"}
                 className={({ isActive }) =>
-                  cn("rounded-lg px-3 py-3 font-bold", isActive ? "bg-secondary-40 text-primary" : "text-primary-80")
+                  cn(
+                    "rounded-lg px-3 py-3 font-bold",
+                    isActive && !isAnchor(link.to) ? "bg-secondary-40 text-primary" : "text-primary-80",
+                  )
                 }
               >
                 {link.label}
               </NavLink>
             ))}
             <div className="mt-3 flex items-center justify-between gap-4 border-t border-neutral-10 pt-4">
-              <Button to="/about" size="sm" onClick={closeMenu}>
+              <Button to={CONTACT_LINK} size="sm" onClick={closeMenu}>
                 Join the community
               </Button>
               <CurrencySelector />
